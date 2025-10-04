@@ -1,0 +1,25 @@
+:root {
+    --dark: #05152E;
+    --darker: #1F2937;
+    --darkest: #001E3C;
+    --grey: #6B7280;
+    --pink: #EC4899;
+    --purple: #8B5CF6;
+    --light: #EEE;
+}
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Fira sans", sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--light) !important;
+    background-color: var(--dark) !important;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%) !important;
+    padding: 1rem;
+}

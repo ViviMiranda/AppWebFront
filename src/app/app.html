@@ -1,0 +1,78 @@
+<div class="container">
+  <h2 class="text-white">Gestión de Tareas</h2>
+  
+  <div class="card bg-darker border-grey">
+    <div class="card-header bg-dark text-white">
+      {{ IDTareaActual === 0 ? 'Agregar Nueva Tarea' : 'Modificar Tarea' }}
+    </div>
+    <div class="card-body bg-darker">
+      <form (ngSubmit)="guardar()" class="task-form">
+        <div class="mb-3">
+          <label for="nombre" class="form-label text-white">Nombre de la Tarea</label>
+          <input type="text" class="form-control bg-dark text-white border-grey" id="nombre" 
+                 [(ngModel)]="nombreTarea" name="nombre" 
+                 placeholder="Ingresa el nombre de la tarea" required>
+        </div>
+        
+        <div class="mb-3">
+          <label for="fecha" class="form-label text-white">Fecha de Entrega</label>
+          <input type="date" class="form-control bg-dark text-white border-grey" id="fecha" 
+                 [ngModel]="fecha"
+                 (ngModelChange)="fecha = $event" name="fecha" required>
+        </div>
+        
+        <div class="mb-3">
+          <label for="materia" class="form-label text-white">Materia</label>
+          <input type="text" class="form-control bg-dark text-white border-grey" id="materia" 
+                 [(ngModel)]="materia" name="materia" 
+                 placeholder="Ingresa la materia" required>
+        </div>
+        
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary">
+            {{ IDTareaActual === 0 ? 'Agregar' : 'Actualizar' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card bg-darker border-grey">
+    <div class="card-header bg-dark text-white">
+      Lista de Tareas
+    </div>
+    <div class="card-body bg-darker">
+      <div class="table-responsive">
+        <table class="table table-striped text-white" *ngIf="isResultLoaded && listaTareas.length > 0">
+          <thead class="bg-dark">
+            <tr>
+              <th class="border-grey">ID</th>
+              <th class="border-grey">Nombre</th>
+              <th class="border-grey">Fecha de Entrega</th>
+              <th class="border-grey">Materia</th>
+              <th class="border-grey">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tarea of listaTareas">
+              <td class="border-grey">{{ tarea.idTarea }}</td>
+              <td class="border-grey">{{ tarea.nombre }}</td>
+              <td class="border-grey">{{ tarea.fecha | date:'dd/MM/yyyy' }}</td>
+              <td class="border-grey">{{ tarea.materia }}</td>
+              <td class="border-grey">
+                <div class="d-flex gap-2">
+                  <button class="btn btn-warning btn-sm" (click)="obtenerTarea(tarea)">Editar</button>
+                  <button class="btn btn-danger btn-sm" (click)="eliminarTareas(tarea)">Eliminar</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p *ngIf="isResultLoaded && listaTareas.length === 0" class="no-tareas text-center py-4">
+        No hay tareas registradas.
+      </p>
+    </div>
+  </div>
+</div>
